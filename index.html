@@ -16,7 +16,8 @@ body { background:#f2f2f2; }
 .img-11 { width:58%; height:auto; display:block; margin:18px auto 5px auto; }
 .about { padding:10px 16px 20px 16px; }
 .about h2 { font-size:24px; font-weight:900; text-align:center; line-height:1.4; margin:10px 0 14px 0; }
-.highlight { color:#FF0000; font-weight:900; }
+.highlight { color:#111; font-weight:900; }
+.future-blue { color:#000; font-weight:900; }
 .about h3 { font-size:17px; color:#1a237e; margin:20px 0 8px 0; }
 .about p { font-size:15.5px; line-height:1.9; color:#222; text-align:justify; margin-bottom:14px; }
 .about ul { list-style:none; margin:0 0 14px 0; }
@@ -60,9 +61,9 @@ body { background:#f2f2f2; }
 .pay-home { display:block; border:0; background:#1a237e; color:white; width:100%; padding:14px; border-radius:10px; font-size:15px; font-weight:bold; margin-top:14px; cursor:pointer; }
 .check-grid { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
 .check-item { display:flex; align-items:center; gap:6px; background:#fff; border:1px solid #ddd; border-radius:20px; padding:8px 12px; font-size:14px; cursor:pointer; }
-.check-item input { width:auto; padding:0; accent-color:#1769bd; }
+.check-item input { width:auto; padding:0; accent-color:#000; }
 .fee-row { display:flex; align-items:center; gap:8px; margin-top:10px; }
-.fee-row input[type="checkbox"] { width:20px; height:20px; accent-color:#1769bd; flex-shrink:0; }
+.fee-row input[type="checkbox"] { width:20px; height:20px; accent-color:#000; flex-shrink:0; }
 .fee-row span { flex:1; font-size:14px; font-weight:600; color:#333; }
 .fee-row input[type="number"] { width:110px; padding:10px; }
 .total-box { background:#fff; border:2px dashed #1a237e; border-radius:12px; padding:14px; text-align:center; margin-top:14px; }
@@ -74,9 +75,9 @@ body { background:#f2f2f2; }
 .gallery-content { display:none; padding:10px 16px 20px 16px; }
 .gallery-content.show { display:block; }
 .gallery-content h2 { font-size:24px; text-align:center; color:#1a237e; margin:12px 0; }
-.gallery-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
-.gallery-item { border-radius:12px; overflow:hidden; background:#f7f9fc; }
-.gallery-item img { width:100%; height:160px; object-fit:cover; display:block; }
+.gallery-grid { columns:2; column-gap:10px; margin-top:12px; }
+.gallery-item { border-radius:12px; overflow:hidden; margin-bottom:10px; break-inside:avoid; }
+.gallery-item img { width:100%; height:auto; display:block; border-radius:12px; cursor:pointer; }
 .connect-content { display:none; padding:10px 16px 20px 16px; }
 .connect-content.show { display:block; }
 .connect-content h2 { font-size:24px; text-align:center; color:#1a237e; margin:12px 0; }
@@ -140,6 +141,8 @@ body { background:#f2f2f2; }
 .app.dark .footer { background:#111; color:#ccc; border-color:#333; }
 .app.dark h2 { color:#fff; }
 .app.dark .about h2 span { color:#fff !important; }
+.app.dark .about h2 .highlight { color:#fff !important; }
+.app.dark .future-blue { color:#7AA2FF !important; }
 .app.dark .about p { color:#eee; }
 .app.dark .about .center { color:#eee; }
 .app.dark .fee-row span { color:#eee !important; }
@@ -148,6 +151,20 @@ body { background:#f2f2f2; }
 .app.dark .total-box { background:#333 !important; color:#fff !important; }
 .app.dark .total-box b { color:#fff !important; }
 .app.dark .upload-note { color:#ccc !important; }
+.app.dark .api-content p, .app.dark .location-content p, .app.dark .admission-content p { color:#eee !important; }
+.app.dark .location-card p, .app.dark .result-card p { color:#eee !important; }
+.app.dark .result-card b { color:#fff !important; }
+.app.dark .connect-card { background:#222 !important; }
+.app.dark .connect-card b { color:#fff !important; }
+.app.dark .connect-card span { color:#ccc !important; }
+.app.dark .teacher-card { background:#222 !important; }
+.app.dark .teacher-card b { color:#fff !important; }
+.app.dark .soon-box p { color:#ccc !important; }
+.app.dark .result-info-grid div { background:#333 !important; color:#fff !important; }
+.app.dark .result-table td { color:#fff !important; border-color:#555 !important; }
+.app.dark .result-pos { background:#444 !important; color:#fff !important; }
+.app.dark .upload-box { background:#222 !important; border-color:#555 !important; }
+.app.dark .qr-box { background:#fff !important; }
 
 .bkash-popup-bg { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.55); display:none; align-items:center; justify-content:center; z-index:200; padding:20px; }
 .bkash-popup-bg.show { display:flex; }
@@ -173,8 +190,8 @@ body { background:#f2f2f2; }
   .about h2 { font-size:32px; }
   .about p, .about ul li { font-size:17px; }
   .location-content, .payment-content, .admission-content, .gallery-content, .connect-content, .message-content, .teachers-content, .result-content, .api-content { max-width:900px; margin:0 auto; }
-  .gallery-grid { grid-template-columns:1fr 1fr 1fr 1fr; }
-  .gallery-item img { height:220px; }
+  .gallery-grid { columns:4; }
+  .gallery-item img { ; }
   .teachers-grid { grid-template-columns:1fr 1fr; }
   
   .location-map { height:420px; }
@@ -214,7 +231,7 @@ body { background:#f2f2f2; }
 <img class="img-16" id="topImg" src="https://i.postimg.cc/FKkhXV2p/IMG-20261116-WA2466.jpg">
 <img class="img-11" id="logoImg" src="https://i.postimg.cc/sf8tVxLK/IMG-20261116-WA1814.jpg">
 <div class="about" id="aboutContent">
-<h2><span class="highlight">Paradise School and College</span><br><span style="font-size:16px;color:#1a237e;">For Bright Future</span><br><span style="font-size:14px;color:#333;"></span></h2>
+<h2><span class="highlight">Paradise School and College</span><br><span class="future-blue">For Bright Future</span></h2>
 <p>১৯৯৯ সালে রাজধানী ঢাকার উত্তরায় একজন দূরদর্শী ও শিক্ষানুরাগী ব্যক্তিত্ব জনাব মোঃ ইব্রাহীম খান (বাবুল)-এর স্বপ্ন, উদ্যোগ ও দৃঢ় অঙ্গীকার নিয়ে যাত্রা শুরু করে Paradise School & College।</p>
 <p>প্রতিষ্ঠালগ্ন থেকেই মানসম্মত, আধুনিক ও যুগোপযোগী শিক্ষা বিস্তারের পাশাপাশি শিক্ষার্থীদের নৈতিকতা, মানবিকতা, শৃঙ্খলাবোধ ও দেশপ্রেমে উদ্বুদ্ধ করে আদর্শ মানুষ হিসেবে গড়ে তোলাই এ প্রতিষ্ঠানের অন্যতম প্রধান লক্ষ্য।</p>
 <p>আমরা বিশ্বাস করি, শিক্ষা কেবল পাঠ্যবইয়ের জ্ঞান অর্জনের মধ্যে সীমাবদ্ধ নয়; বরং একজন শিক্ষার্থীর চিন্তাশক্তি, সৃজনশীলতা, মূল্যবোধ ও মননশীলতার বিকাশ ঘটানোও শিক্ষার গুরুত্বপূর্ণ অংশ। তাই পাঠদানের পাশাপাশি শিক্ষার্থীদের মেধা, মনন ও সুপ্ত প্রতিভার বিকাশে আমরা গুরুত্ব দিয়ে থাকি।</p>
@@ -222,7 +239,7 @@ body { background:#f2f2f2; }
 <p>আমাদের প্রত্যাশা, Paradise School & College-এর প্রতিটি শিক্ষার্থী জ্ঞান, দক্ষতা ও নৈতিকতায় সমৃদ্ধ হয়ে ভবিষ্যতে পরিবার, সমাজ ও দেশের কল্যাণে গুরুত্বপূর্ণ ভূমিকা রাখবে।</p>
 <p class="center">আমাদের নেতৃত্বে<br>চেয়ারম্যান: মোঃ ইব্রাহীম খান (বাবুল)<br>প্রিন্সিপাল: রেহানা পারভীন মুক্তা</p>
 <p class="center">Paradise School & College — শিক্ষার আলোয় গড়ি সুন্দর ভবিষ্যৎ।</p>
-<p class="center">Paradise School & College — <br>ঠিকানা: বাড়ি-০৪, রোড-০১, সেক্টর-১০, উত্তরা, ঢাকা-১২৩০।<br>প্রতিষ্ঠাকাল: ১৯৯৯ সাল সাল।</p>
+<p class="center">Paradise School & College — <br>ঠিকানা: বাড়ি-০৪, রোড-০১, সেক্টর-১০, উত্তরা, ঢাকা-১২৩০।<br>প্রতিষ্ঠাকাল: ১৯৯৯সাল।</p>
 </div>
 <div class="result-content" id="resultContent"><h2>Result</h2><p style="text-align:center; font-size:14px; color:#666;">Paradise School & College</p><div class="pay-card"><label>Name</label><input type="text" id="resultName" placeholder="Enter Name"><label>Roll / Code</label><input type="text" id="resultRoll" placeholder="Enter Roll / Code"><label>Select Category</label><select id="resultCategory" required><option value="">Select Category</option><option value="Exam">Exam</option><option value="Drawing">Drawing</option><option value="Others">Others</option></select><label>Select Class</label><select id="resultClass" required><option value="">Select Class</option><option>Play</option><option>Nursery</option><option>KG</option><option>Class One</option><option>Class Two</option><option>Class Three</option><option>Class Four</option><option>Class Five</option><option>Class Six</option><option>Class Seven</option><option>Class Eight</option><option>Class Nine</option><option>Class Ten</option></select><label>Academic Year</label><input type="text" id="resultYear" placeholder="Enter Academic Year"><button class="pay-btn" onclick="searchResult()">Search</button></div><div id="resultBox"></div><button class="pay-home" onclick="showHome()">Back to Home</button></div>
 <div class="location-content" id="locationContent"><h2>Our Location</h2><p style="text-align:center;">Paradise School & College</p><div class="location-card"><p><b>School Address</b></p><p>বাড়ি-০৪, রোড-০১,<br>সেক্টর-১০, উত্তরা,<br>ঢাকা-১২৩০, বাংলাদেশ।</p><p><b>Plus Code:</b> V9HR+X35</p></div><div class="location-card"><p><b>Find Our Campus</b></p><iframe class="location-map" src="https://maps.google.com/maps?q=V9HR%2BX35%20Paradise%20School%20%26%20College%2C%20Rd%2001%2C%20Dhaka%201230&z=17&output=embed" loading="lazy" allowfullscreen></iframe><a class="location-btn" href="https://www.google.com/maps/dir/?api=1&destination=V9HR%2BX35%20Paradise%20School%20%26%20College%2C%20Rd%2001%2C%20Dhaka%201230" target="_blank">Get Directions</a></div><p style="text-align:center;">We welcome you to Paradise School & College.</p><button class="location-home" onclick="showHome()"> Back to Home</button></div>
@@ -332,8 +349,6 @@ async function submitPayment(e){
     if(chk && chk.checked) fees.push({name: row.querySelector('span').innerText, amount: amt.value});
   });
   if(fees.length===0){ toast.innerText='Please Select At Least One Fee'; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},2000); return; }
-if(fees.some(function(f){ return !f.amount || parseFloat(f.amount)<=0; })){ toast.innerText='Please Enter Valid Amount'; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},2000); return; }
-if(fees.length===0){ toast.innerText='Please Select At Least One Fee'; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},2000); return; }
 if(fees.some(function(f){ return !f.amount || parseFloat(f.amount)<=0; })){ toast.innerText='Please Enter Valid Amount'; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},2000); return; }
 toast.innerText='Saving Payment...'; toast.classList.add('show');
   try{
@@ -480,6 +495,7 @@ async function submitAdmission(e){
   }catch(err){ toast.innerText='Upload Failed, Try Again'; setTimeout(function(){toast.classList.remove('show');},2000); }
 }
 
+function openLightbox(url){ var l=document.getElementById('lightbox'); if(!l){ l=document.createElement('div'); l.id='lightbox'; l.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:300;padding:10px;'; l.onclick=function(){ l.style.display='none'; }; l.innerHTML='<img id="lightboxImg" style="max-width:100%;max-height:100%;border-radius:10px;">'; document.body.appendChild(l); } document.getElementById('lightboxImg').src=url; l.style.display='flex'; }
 function openGallery(){
   closeMenu(); window.scrollTo(0,0); hideAll();
   document.getElementById('galleryContent').classList.add('show');
@@ -490,7 +506,7 @@ function openGallery(){
     ADMIN_DATA.gallery.forEach(function(g){
       
       
-      html+='<div class="gallery-item">'+'<img src="'+g.url+'">'+'</div>';
+      html+='<div class="gallery-item">'+'<img src="'+g.url+'" onclick="openLightbox(\''+g.url+'\')">'+'</div>';
     });
     html+='</div>'; box.innerHTML=html;
   } else { box.innerHTML='<div class="soon-box"><b>Coming Soon</b><p>Gallery শীঘ্রই আসছে</p></div>'; }
